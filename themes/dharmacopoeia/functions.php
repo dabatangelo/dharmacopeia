@@ -2,6 +2,9 @@
 /**
  * Dharmacopoeia theme functions.
  *
+ * Block themes need very little PHP: design lives in theme.json, layouts in
+ * templates/parts/patterns. Keep this file small.
+ *
  * @package Dharmacopoeia
  */
 
@@ -10,7 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Load style.css on the front end and in the editor.
+ * Theme setup: load style.css inside the block editor too.
+ */
+function dharmacopoeia_setup() {
+	add_editor_style( 'style.css' );
+}
+add_action( 'after_setup_theme', 'dharmacopoeia_setup' );
+
+/**
+ * Load style.css on the front end.
  */
 function dharmacopoeia_enqueue_styles() {
 	wp_enqueue_style(
@@ -22,13 +33,8 @@ function dharmacopoeia_enqueue_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'dharmacopoeia_enqueue_styles' );
 
-function dharmacopoeia_editor_styles() {
-	add_editor_style( 'style.css' );
-}
-add_action( 'after_setup_theme', 'dharmacopoeia_editor_styles' );
-
 /**
- * Register a pattern category for the theme's own patterns.
+ * Group the theme's patterns under their own inserter category.
  */
 function dharmacopoeia_pattern_categories() {
 	register_block_pattern_category(

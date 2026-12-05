@@ -4,6 +4,7 @@
 !/.gitignore
 !/README.md
 !/.wp-env.json
+!/tools/
 
 !/themes/
 /themes/*

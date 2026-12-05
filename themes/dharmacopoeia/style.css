@@ -2,22 +2,95 @@
 Theme Name: Dharmacopoeia
 Theme URI: https://github.com/dabatangelo/dharmacopoeia
 Author: Dave Abatangelo
-Description: A custom block theme for Dharmacopoeia.
+Description: A calm, minimalist editorial block theme for Dharmacopoeia. Cormorant Garamond headings, Source Sans 3 body, warm cream palette.
 Requires at least: 6.6
 Tested up to: 6.9
 Requires PHP: 7.4
-Version: 0.1.0
+Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: dharmacopoeia
 */
 
 /*
- * Most styling lives in theme.json. Use this file only for CSS that
- * theme.json can't express.
+ * Keep this file small. Colors, fonts, spacing and block styles belong in
+ * theme.json. Only add CSS here for things theme.json cannot express.
+ * Always use preset variables (var(--wp--preset--...)), never raw hex.
  */
 
-a:where(:not(.wp-element-button)):focus-visible {
+/* ---- Page frame --------------------------------------------------------- */
+
+/* Header, main and footer sit flush; sections handle their own spacing. */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+/* ---- Transparent header (home page) ------------------------------------ */
+
+/* Positioning context so the header sits under the admin bar, not behind it. */
+.wp-site-blocks {
+	position: relative;
+}
+
+.site-header--transparent {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 10;
+}
+
+/* Make any logo read light over the dark hero. */
+.site-header--transparent .wp-block-site-logo img {
+	filter: brightness(0) invert(1);
+}
+
+.site-header--transparent .wp-block-site-title a,
+.site-header--transparent .wp-block-navigation a {
+	color: var(--wp--preset--color--light);
+}
+
+/* Mobile overlay menu keeps readable dark-on-cream colors. */
+.site-header--transparent .wp-block-navigation__responsive-container.is-menu-open a {
+	color: var(--wp--preset--color--contrast);
+}
+
+/* ---- Mobile menu overlay ----------------------------------------------- */
+
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open {
+	padding: var(--wp--preset--spacing--40);
+}
+
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
+	align-items: flex-start;
+}
+
+.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--x-large);
+	gap: var(--wp--preset--spacing--30);
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+/* Outline buttons: subtle tint on hover instead of the solid accent fill. */
+.wp-block-button.is-style-outline > .wp-block-button__link:hover,
+.wp-block-button.is-style-outline > .wp-block-button__link:focus {
+	background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* ---- Accessibility ------------------------------------------------------ */
+
+a:focus-visible,
+.wp-element-button:focus-visible {
 	outline: 2px solid currentColor;
-	outline-offset: 2px;
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		scroll-behavior: auto !important;
+		transition: none !important;
+	}
 }
