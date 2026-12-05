@@ -1,5 +1,26 @@
+# This repository mirrors WordPress's wp-content folder.
+# Track only our own code; ignore everything else WordPress puts there.
+/*
+!/.gitignore
+!/README.md
+!/.wp-env.json
+
+!/themes/
+/themes/*
+!/themes/dharmacopoeia/
+
+!/plugins/
+/plugins/*
+!/plugins/.gitkeep
+# Add custom plugins here, e.g.: !/plugins/dharmacopoeia-custom/
+
+# Never commit uploads, caches, secrets or system files
+uploads/
+cache/
+upgrade/
+wp-config.php
+.env
+node_modules/
+*.log
 .DS_Store
 Thumbs.db
-*.log
-node_modules/
-.env

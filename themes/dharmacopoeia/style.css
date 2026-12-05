@@ -1,0 +1,23 @@
+/*
+Theme Name: Dharmacopoeia
+Theme URI: https://github.com/dabatangelo/dharmacopoeia
+Author: Dave Abatangelo
+Description: A custom block theme for Dharmacopoeia.
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 7.4
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: dharmacopoeia
+*/
+
+/*
+ * Most styling lives in theme.json. Use this file only for CSS that
+ * theme.json can't express.
+ */
+
+a:where(:not(.wp-element-button)):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
