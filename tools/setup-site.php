@@ -87,11 +87,8 @@ if ( '/%postname%/' !== get_option( 'permalink_structure' ) ) {
 // 3. Pages.
 $home_id     = dh_page( 'Home', 'home' );
 $writings_id = dh_page( 'Writings', 'writings' );
-$about_id    = dh_page(
-	'About',
-	'about',
-	"<!-- wp:paragraph -->\n<p>Dharmacopoeia is a quiet corner for writing on mindfulness, impermanence and the ordinary moments that turn out to matter.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Replace this text with your own story.</p>\n<!-- /wp:paragraph -->"
-);
+$about_pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'dharmacopoeia/about-page' );
+$about_id      = dh_page( 'About', 'about', $about_pattern ? $about_pattern['content'] : '' );
 $contact_id  = dh_page(
 	'Contact',
 	'contact',

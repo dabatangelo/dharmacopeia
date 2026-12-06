@@ -13,6 +13,7 @@ WordPress dashboard and live in the database.
 ```
 themes/dharmacopoeia/   The custom block theme (see its CLAUDE.md for design rules)
 tools/setup-site.php    One-time site setup: pages, menu, logo, front page
+tools/apply-about-page.php  Fill the About page with the theme's About layout
 plugins/                Custom plugins (whitelist each one in .gitignore)
 .wp-env.json            Optional Docker-based local environment (@wordpress/env)
 ```

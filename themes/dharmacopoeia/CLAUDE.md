@@ -120,15 +120,25 @@ exactly matches what the block editor would save. Invalid markup shows
 theme.json         Tokens, element/block styles, template parts, custom templates
 style.css          Theme header + minimal scoped CSS (only what theme.json can't do)
 functions.php      Enqueue style.css (front + editor), pattern category
-templates/         front-page, home (Writings), index, archive, search, single, page, page-shop, 404
+templates/         front-page, home (Writings), index, archive, search, single, page, page-about, page-shop, 404
 parts/             header (opaque), header-transparent (home), footer (→ footer pattern)
-patterns/          hero, quote, featured-posts, about-snippet, newsletter, footer
+patterns/          hero, quote, featured-posts, about-snippet, about-page, newsletter, footer
 assets/fonts/      Self-hosted woff2 + OFL licenses
-assets/images/     hero.webp, logo.png
+assets/images/     hero.webp, logo.png, calligraphy-nichiyo.webp
 ```
 
 - **Home** uses `header-transparent` (with class `site-header--transparent`,
   positioned over the hero by `style.css`). All other templates use `header`.
+- **About page:** `page-about.html` is used automatically for the page with
+  slug `about`. Its h1 (the page title) is visually hidden with the
+  `screen-reader-text` class; the visible content is the page's own
+  content, built from the `about-page` pattern (intro, "About me", signature,
+  Nichiyo calligraphy). `tools/apply-about-page.php` copies the pattern into
+  the About page (previous content kept as a revision). After that, edit the
+  text in the page editor, not in the pattern.
+- `post-content` blocks in templates use `"align":"wide"` with a constrained
+  layout, so ordinary content stays 760px while wide blocks (columns,
+  images) can reach 1200px. Keep this when adding templates.
 - The **logo** is the Site Logo block (set in Site Identity). Over the hero,
   CSS turns it light; don't add a second logo image.
 - The header menu is the `Primary` navigation menu (created by
