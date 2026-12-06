@@ -101,6 +101,28 @@ Text Domain: dharmacopoeia
 	padding-top: var(--wp--preset--spacing--30);
 }
 
+/* ---- Post list (Writings, archives, search) ---------------------------- */
+
+/* Thin rule between posts. */
+.post-list > li + li {
+	border-top: 1px solid var(--wp--preset--color--surface);
+	padding-top: var(--wp--preset--spacing--50);
+}
+
+/* Posts without a featured image: drop the empty image column. */
+.post-row__media:not(:has(img)) {
+	display: none;
+}
+
+.post-row:not(:has(.post-row__media img)) > .post-row__text {
+	flex-basis: 100% !important;
+	max-width: var(--wp--style--global--content-size);
+}
+
+.post-row__text .wp-block-post-excerpt__more-text {
+	margin-top: var(--wp--preset--spacing--30);
+}
+
 /* Read more as a small outline button, matching the theme's buttons. */
 .wp-block-post-excerpt__more-link {
 	display: inline-block;
