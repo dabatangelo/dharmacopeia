@@ -139,6 +139,12 @@ assets/images/     hero.webp, logo.png, calligraphy-nichiyo.webp
 - `post-content` blocks in templates use `"align":"wide"` with a constrained
   layout, so ordinary content stays 760px while wide blocks (columns,
   images) can reach 1200px. Keep this when adding templates.
+- **Post cards** (Writings grid, archives, search, Recent writings) use the
+  classes `post-card` (outer group) and `post-card__body` (text group), and
+  the order: featured image (3:2) → category → title → date → excerpt with
+  `"moreText":"Read more"`. `style.css` makes cards equal height and pins
+  the Read more button to the bottom. Keep these classes and this order in
+  every post grid.
 - The **logo** is the Site Logo block (set in Site Identity). Over the hero,
   CSS turns it light; don't add a second logo image.
 - The header menu is the `Primary` navigation menu (created by

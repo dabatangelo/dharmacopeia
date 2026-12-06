@@ -80,6 +80,46 @@ Text Domain: dharmacopoeia
 	background-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
+/* ---- Post cards (Writings grid, Recent writings) ---------------------- */
+
+/* Equal-height cards with the Read more button pinned to the bottom. */
+.post-card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.post-card__body,
+.post-card__body .wp-block-post-excerpt {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.post-card__body .wp-block-post-excerpt__more-text {
+	margin-top: auto;
+	padding-top: var(--wp--preset--spacing--30);
+}
+
+/* Read more as a small outline button, matching the theme's buttons. */
+.wp-block-post-excerpt__more-link {
+	display: inline-block;
+	padding: 0.55rem 1.1rem;
+	border: 1px solid currentColor;
+	color: var(--wp--preset--color--accent);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.wp-block-post-excerpt__more-link:hover,
+.wp-block-post-excerpt__more-link:focus {
+	color: var(--wp--preset--color--accent-dark);
+	background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
 /* ---- Accessibility ------------------------------------------------------ */
 
 a:focus-visible,
