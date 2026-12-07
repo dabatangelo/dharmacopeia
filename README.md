@@ -74,6 +74,12 @@ This replaces everything on staging with your local site.
 4. After import, log in again with your **local** admin username/password,
    then go to Settings → Permalinks and click **Save** twice.
 
+Because the theme is linked into LocalWP (a junction), the export leaves
+the theme folder out, and staging shows a blank page until the theme is
+there. After importing, run the *Deploy to staging* workflow (part 2), or
+upload a zip of `themes/dharmacopoeia` in Appearance → Themes → Add New
+Theme → Upload Theme.
+
 Repeat this whenever you want staging's content to match local again.
 It overwrites staging's database, so don't edit content on staging that you
 want to keep.
