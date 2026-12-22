@@ -48,12 +48,22 @@ plugins/                Custom plugins (whitelist each one in .gitignore)
   files. Use the Create Block Theme plugin's "Save changes to theme" to
   bring them back into Git.
 
-## Deploying
+## How the site is published
 
-Upload `themes/dharmacopoeia` to the server's `wp-content/themes/`, or
-connect this repository to a host that deploys from GitHub. Then run
-`tools/setup-site.php` once on the server (most hosts offer WP-CLI), or
-create the pages and menu by hand.
+| What | Where it's made | How it reaches the live site |
+|---|---|---|
+| Posts, pages, images | **Directly on the live site** (dharmacopoeia.com/wp-admin) | Immediately: nothing to copy |
+| Theme (design, layout) | Locally, committed to this repository | Merge to `main` → staging updates automatically → check it → run **Deploy to production** |
+
+Rules that keep live content safe:
+
+- The live site is where content is real. Never copy staging or local
+  **over** it: don't use hPanel's staging **Publish** button, and don't import
+  a migration file into the live site. Both replace live posts with an older
+  copy.
+- To get real posts onto staging or local, copy *from* live: hPanel's
+  **Create staging** (or delete and recreate the staging site), or an
+  All-in-One WP Migration export from live imported into LocalWP.
 
 ## Publishing to staging (Hostinger)
 
@@ -118,6 +128,21 @@ One-time setup:
    | `STAGING_WP_CONTENT` | path from step 3 |
 
 5. Run the workflow once from the Actions tab and check staging.
+
+### 3. Theme to the live site: GitHub → production
+
+`.github/workflows/deploy-production.yml` copies the theme to the live site.
+It only runs when started by hand, and only replaces theme and custom-plugin
+files: live posts, pages and images are untouched.
+
+One-time setup: add one more repository secret, `PRODUCTION_WP_CONTENT`, the
+live site's `wp-content` path, e.g.
+`/home/u123456789/domains/dharmacopoeia.com/public_html/wp-content`
+(the staging path without `/staging`). The SSH secrets are shared with
+staging.
+
+To deploy: check the change on staging, then Actions → *Deploy to
+production* → *Run workflow*. Purge the cache on the live site afterwards.
 
 Note: theme changes made in Appearance → Editor on staging live in staging's
 database and override the theme files. Make design changes locally and
