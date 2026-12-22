@@ -1,0 +1,82 @@
+# Deploy the theme (and any whitelisted custom plugins) to the LIVE site
+# over SSH. Manual only: run it from the Actions tab once a change has been
+# checked on staging. Only theme/plugin files are copied; posts, pages and
+# uploads on the live site are never touched.
+#
+# Uses the same SSH secrets as deploy-staging.yml (STAGING_SSH_HOST, _PORT,
+# _USER, _KEY: one Hostinger account) plus:
+#   PRODUCTION_WP_CONTENT  Absolute path to the live site's wp-content folder,
+#                          e.g. /home/u123456789/domains/example.com/public_html/wp-content
+
+name: Deploy to production
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Check the target folder
+        env:
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          WP_CONTENT: ${{ secrets.PRODUCTION_WP_CONTENT }}
+        run: |
+          # Refuse to deploy unless the path really is a wp-content folder,
+          # so a typo can never rsync into the wrong place.
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" \
+            "test -d '$WP_CONTENT/themes' && test -d '$WP_CONTENT/plugins'"
+
+      - name: Deploy theme
+        env:
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          WP_CONTENT: ${{ secrets.PRODUCTION_WP_CONTENT }}
+        run: |
+          rsync -rlvz --delete --checksum \
+            --exclude 'CLAUDE.md' \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+            themes/dharmacopoeia/ \
+            "$SSH_USER@$SSH_HOST:$WP_CONTENT/themes/dharmacopoeia/"
+
+      - name: Deploy custom plugins
+        env:
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_PORT: ${{ secrets.STAGING_SSH_PORT }}
+          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          WP_CONTENT: ${{ secrets.PRODUCTION_WP_CONTENT }}
+        run: |
+          # Each folder under plugins/ is one of our own plugins (whitelisted
+          # in .gitignore). Third-party plugins on the server are left alone.
+          for dir in plugins/*/; do
+            [ -d "$dir" ] || continue
+            name=$(basename "$dir")
+            rsync -rlvz --delete --checksum \
+              -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+              "$dir" "$SSH_USER@$SSH_HOST:$WP_CONTENT/plugins/$name/"
+          done
+
+      - name: Clean up
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
